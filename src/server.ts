@@ -5,27 +5,24 @@ import routes from "./route/route";
 import { DBConnect } from "./db/mongo";
 import path from "path";
 
-dotenv.config()
+dotenv.config();
 
-console.log("GMAIL_USER:", process.env.GMAIL_USER);
-console.log("GMAIL_APP_PASS:", process.env.GMAIL_APP_PASS);
+const app = express();
 
-const app  = express()
-
-app.use(express.json())
-
-app.use(cors())
-
-app.use(DBConnect)
+app.use(express.json());
+app.use(cors());
+app.use(DBConnect);
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
-
-app.use("/api", routes)
+app.use("/api", routes);
 
 app.get("/", (req, res) => {
-    return res.json("Serveur bien démarré")
-})
+    return res.json("Serveur bien démarré");
+});
 
-app.listen(3000, () => console.log("serveur en marche sur 3000"))
+// On lance le serveur SEULEMENT EN LOCAL
+if (process.env.NODE_ENV !== "production") {
+    app.listen(3000, () => console.log("🚀 Server running on http://localhost:3000"));
+}
 
 export default app;

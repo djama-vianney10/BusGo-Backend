@@ -1,19 +1,25 @@
 {
-    "version": 2,
-    "builds": [
-     {
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": { "distDir": "build" }
+    },
+    {
       "src": "server.js",
       "use": "@vercel/node",
-      "config": { "includeFiles": [
-        "public/**",
-        "dist/**"
-        ]}
-     }
-    ],
-    "routes": [
-     {
+      "config": { "includeFiles": ["uploads/**", "public/**"] }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/server.js"
+    },
+    {
       "src": "/(.*)",
-      "dest": "server.js"
-     }
-    ]
-   }
+      "dest": "/index.html"
+    }
+  ]
+}
